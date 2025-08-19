@@ -1,0 +1,54 @@
+<!-- Template HTML para o componente do mapa -->
+<div class="map-container">
+  <!-- Controles do mapa -->
+  <div class="map-controls">
+    <button
+      class="control-button"
+      (click)="zoomToPontos()"
+      title="Zoom para todos os pontos">
+      📍 Ver Todos os Pontos
+    </button>
+
+    <button
+      class="control-button"
+      (click)="toggleLayerVisibility()"
+      title="Mostrar/Ocultar camada do GeoServer">
+      👁️ Toggle Camada
+    </button>
+
+   <select
+  class="style-selector"
+  [(ngModel)]="currentBaseMapStyle"
+  (ngModelChange)="changeBaseMap($event)"
+  title="Alterar estilo do mapa base">
+  <option *ngFor="let style of availableMapStyles" [value]="style.url">{{ style.name }}</option>
+</select>
+
+  </div>
+
+  <!-- Container do mapa -->
+  <div #mapContainer class="map" id="map"></div>
+
+  <!-- Informações sobre os pontos extremos -->
+  <div class="info-panel">
+    <h3>Pontos Extremos do Brasil</h3>
+    <div class="pontos-info">
+      <div class="ponto-item norte">
+        <span class="ponto-label">🧭 Norte:</span>
+        <span class="ponto-nome">Monte Roraima</span>
+      </div>
+      <div class="ponto-item sul">
+        <span class="ponto-label">🧭 Sul:</span>
+        <span class="ponto-nome">Arroio Chuí</span>
+      </div>
+      <div class="ponto-item leste">
+        <span class="ponto-label">🧭 Leste:</span>
+        <span class="ponto-nome">Ponta do Seixas</span>
+      </div>
+      <div class="ponto-item oeste">
+        <span class="ponto-label">🧭 Oeste:</span>
+        <span class="ponto-nome">Serra da Contamana</span>
+      </div>
+    </div>
+  </div>
+</div>
